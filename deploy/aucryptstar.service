@@ -1,0 +1,17 @@
+[Unit]
+Description=AU Crypto Star Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aucryptstar
+Group=aucryptstar
+WorkingDirectory=/opt/aucryptstar
+EnvironmentFile=/opt/aucryptstar/.env
+ExecStart=/opt/aucryptstar/.venv/bin/python /opt/aucryptstar/monitor.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

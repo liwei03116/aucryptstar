@@ -29,3 +29,27 @@ Run tests:
 ```powershell
 python -m unittest test_monitor.py
 ```
+
+## Ubuntu deployment
+
+The repository includes a repeatable systemd deployment under `deploy/`.
+
+Configure the server and deploy from PowerShell:
+
+```powershell
+$key = "$env:USERPROFILE\.ssh\id_ed25519"
+$server = "ubuntu@161.33.237.241"
+
+tar -czf .deploy.tar.gz --exclude=.git --exclude=.venv --exclude=.env --exclude=__pycache__ .
+scp -i $key .deploy.tar.gz "${server}:/tmp/aucryptstar.tar.gz"
+ssh -i $key $server "sudo mkdir -p /opt/aucryptstar/upload && sudo tar -xzf /tmp/aucryptstar.tar.gz -C /opt/aucryptstar/upload && sudo apt-get update && sudo apt-get install -y rsync && cd / && sudo /bin/bash /opt/aucryptstar/upload/deploy/install.sh"
+Remove-Item .deploy.tar.gz
+```
+
+Set the Telegram credentials on the server:
+
+```bash
+sudo nano /opt/aucryptstar/.env
+sudo systemctl restart aucryptstar
+sudo journalctl -u aucryptstar -f
+```
