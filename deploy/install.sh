@@ -19,6 +19,7 @@ sudo rsync -a --delete \
     --exclude='__pycache__/' \
     --exclude='*.pyc' \
     "$APP_DIR/upload/" "$APP_DIR/"
+sudo chown -R aucryptstar:aucryptstar "$APP_DIR"
 
 sudo -u aucryptstar python3 -m venv "$APP_DIR/.venv"
 sudo -u aucryptstar "$APP_DIR/.venv/bin/pip" install --upgrade pip
